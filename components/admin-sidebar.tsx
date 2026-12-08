@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Card, CardContent } from "@/components/ui/card"
-import { LayoutDashboard, FileText, FolderOpen, MessageCircle, Settings, BarChart3 } from "lucide-react"
+import { LayoutDashboard, FileText, FolderOpen, MessageCircle, BriefcaseBusiness, BarChart3 } from "lucide-react"
 
 const menuItems = [
   {
@@ -27,6 +27,11 @@ const menuItems = [
     icon: MessageCircle,
   },
   {
+    href: "/admin/portfolio",
+    label: "포트폴리오 관리",
+    icon: BriefcaseBusiness,
+  },
+  {
     href: "/admin/analytics",
     label: "통계",
     icon: BarChart3,
@@ -42,7 +47,7 @@ export function AdminSidebar() {
         <nav className="space-y-2">
           {menuItems.map((item) => {
             const Icon = item.icon
-            const isActive = pathname === item.href
+            const isActive = pathname.replace(/\/$/, "") === item.href
 
             return (
               <Link
