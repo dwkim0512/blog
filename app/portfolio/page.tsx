@@ -1,10 +1,11 @@
+import { PortfolioViewer } from "@/components/portfolio-viewer"
 import Link from "next/link"
 import { ArrowUpRight, Github } from "lucide-react"
 import { Header } from "@/components/header"
 
 const technologies = ["Next.js", "TypeScript", "Spring Boot", "MySQL", "AWS", "Docker"]
 
-export default function PortfolioPage() {
+function PortfolioIntroduction() {
   return (
     <div className="min-h-screen bg-[#f9fafb] text-gray-950">
       <Header />
@@ -59,4 +60,8 @@ export default function PortfolioPage() {
       </main>
     </div>
   )
+}
+
+export default function PortfolioPage() {
+  return <PortfolioViewer fallback={<PortfolioIntroduction />} />
 }
