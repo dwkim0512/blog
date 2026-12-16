@@ -50,7 +50,7 @@ export default function HomePage() {
     let active = true
     setLoading(true)
     setError(false)
-    apiClient.getPosts({ category, search, page, limit: 9, sortBy: sortBy === "popular" ? "likes" : "created_at" })
+    apiClient.getPosts({ category, search, page, limit: 12, sortBy: sortBy === "popular" ? "likes" : "created_at" })
       .then(result => { if (active) setData(result as PostList) })
       .catch(() => { if (active) { setError(true); setData({ posts: [], pagination: null }) } })
       .finally(() => { if (active) setLoading(false) })
