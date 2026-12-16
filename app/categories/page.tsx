@@ -27,7 +27,7 @@ export default function CategoriesPage() {
       try {
         const sortParam = sortBy === "popular" ? "likes" : "created_at"
         const postsData = await apiClient
-          .getPosts({ category, search, page, limit: 10, sortBy: sortParam })
+          .getPosts({ category, search, page, limit: 12, sortBy: sortParam })
           .catch(() => ({ posts: [], pagination: null }))
         setPosts(postsData as any)
 
